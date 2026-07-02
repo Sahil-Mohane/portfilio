@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sahil Mohane — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg1:#0f172a;
+        --bg2:#0b1220;
+        --accent:#7c5cff;
+        --muted:#9aa4b2;
+        --card:rgba(255,255,255,0.04);
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+      .container{max-width:1000px;margin:48px auto;padding:32px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);}
+      header{display:flex;gap:24px;align-items:center}
+      .avatar{width:120px;height:120px;border-radius:20px;flex:0 0 120px;background:linear-gradient(135deg,var(--accent),#4dd0e1);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:36px;box-shadow:0 8px 30px rgba(0,0,0,0.5);transform:translateY(0);animation:float 4s ease-in-out infinite}
+      @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+      .hero{flex:1}
+      h1{margin:0;font-size:28px}
+      .sub{color:var(--muted);margin-top:6px}
+      .actions{margin-top:16px;display:flex;gap:12px}
+      .btn{background:var(--accent);color:white;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(124,92,255,0.18);transition:transform .18s ease,box-shadow .18s}
+      .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+      .btn:hover{transform:translateY(-3px)}
+
+      .grid{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:28px}
+      .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+      .card.show{opacity:1;transform:none}
+      h2{margin:0 0 12px 0}
+
+      .skills .skill{margin-bottom:10px}
+      .bar{height:10px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+      .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#4dd0e1);width:0;transition:width .9s ease}
+
+      .experience li{margin-bottom:10px}
+      .muted{color:var(--muted)}
+
+      footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+      /* Responsive */
+      @media (max-width:880px){
+        .grid{grid-template-columns:1fr}
+        header{flex-direction:row}
+        .avatar{width:96px;height:96px}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="avatar" aria-hidden="true">SM</div>
+        <div class="hero">
+          <h1>Sahil Mohane</h1>
+          <div class="sub">Software Test Engineer — GlobalStep Services Ltd, Pune</div>
+          <div class="sub">From Nagpur · Based in Pune · 2 years experience in software & game testing</div>
+          <div class="actions">
+            <button class="btn" id="downloadResume">Download Resume</button>
+            <button class="btn ghost" id="contactBtn">Contact</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <main>
+          <section class="card" id="about">
+            <h2>About</h2>
+            <p class="muted">I am a detail-oriented Software Test Engineer based in Pune. I specialize in software and game testing with a focus on finding and preventing bugs, testing performance across multiple platforms, and ensuring an excellent user experience for end users.</p>
+          </section>
+
+          <section class="card" id="experience">
+            <h2>Experience</h2>
+            <ul class="experience">
+              <li><strong>Software & Game Testing</strong> — Worked on multiple projects covering both software and games testing.</li>
+              <li><strong>Performance Testing</strong> — Tested game performance across platforms to ensure stable frame rates and smooth UX.</li>
+              <li><strong>Quality Goals</strong> — Focused on minimizing bugs and improving usability for end users.</li>
+            </ul>
+          </section>
+
+          <section class="card" id="projects">
+            <h2>Notable Projects</h2>
+            <p class="muted">Projects included full-cycle testing for software releases and multiplayer/casual games. Responsibilities ranged from test planning, test case creation, functional testing, regression, and performance benchmarking.</p>
+          </section>
+        </main>
+
+        <aside>
+          <section class="card" id="skills">
+            <h2>Skills</h2>
+            <div class="skills">
+              <div class="skill"><div class="muted">Software Testing</div><div class="bar"><i data-width="90%"></i></div></div>
+              <div class="skill"><div class="muted">Game Testing</div><div class="bar"><i data-width="88%"></i></div></div>
+              <div class="skill"><div class="muted">Performance Testing</div><div class="bar"><i data-width="80%"></i></div></div>
+              <div class="skill"><div class="muted">Platforms: PC, Mobile, Consoles</div><div class="bar"><i data-width="75%"></i></div></div>
+            </div>
+          </section>
+
+          <section class="card" id="contact">
+            <h2>Contact</h2>
+            <p class="muted">Based in Pune. For more details or to request my resume, click the Download button or send a message.</p>
+            <form id="contactForm">
+              <input name="name" placeholder="Your name" style="width:100%;padding:8px;border-radius:8px;border:0;margin-bottom:8px;background:rgba(255,255,255,0.02);color:#e6eef8">
+              <input name="email" placeholder="Your email" style="width:100%;padding:8px;border-radius:8px;border:0;margin-bottom:8px;background:rgba(255,255,255,0.02);color:#e6eef8">
+              <textarea name="message" placeholder="Message" rows="3" style="width:100%;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.02);color:#e6eef8"></textarea>
+              <div style="margin-top:8px"><button class="btn" type="submit">Send</button></div>
+            </form>
+          </section>
+        </aside>
+      </div>
+
+      <footer>Designed &amp; built by Sahil Mohane — Portfolio (single-file demo)</footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+      // Reveal animation on scroll
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); })
+      },{threshold:0.12});
+      document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+
+      // Animate skill bars when visible
+      observer.observe(document.querySelector('#skills'));
+      document.querySelectorAll('.bar > i').forEach(i=>{
+        const w = i.getAttribute('data-width') || '60%';
+        i.style.width = '0%';
+        // use setTimeout to let reveal animation run
+        setTimeout(()=>{ i.style.width = w; }, 400);
+      });
+
+      // Contact form (demo only)
+      document.getElementById('contactForm').addEventListener('submit', e=>{
+        e.preventDefault();
+        alert('Thanks! Message not actually sent in this demo.');
+      });
+
+      // Resume download using jsPDF
+      document.getElementById('downloadResume').addEventListener('click', async ()=>{
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFontSize(16); doc.setFont(undefined,'bold'); doc.text('Sahil Mohane',14,20);
+        doc.setFontSize(11); doc.setFont(undefined,'normal');
+        doc.text('Software Test Engineer — GlobalStep Services Ltd, Pune',14,30);
+        doc.text('Location: Nagpur (original) · Based in Pune',14,38);
+        doc.text('Experience: 2 years — software & game testing',14,46);
+        doc.text('Skills:',14,56);
+        doc.text('- Software testing, Game testing, Performance testing',18,64);
+        doc.text('- Platforms: PC, Mobile, Consoles',18,72);
+        doc.text('Summary:',14,84);
+        const summary = 'Detail-oriented engineer focused on minimizing bugs, validating performance across platforms, and ensuring strong user experience.';
+        doc.setFontSize(10);
+        doc.text(doc.splitTextToSize(summary,170),14,92);
+        doc.save('Sahil_Mohane_Resume.pdf');
+      });
+    </script>
+  </body>
+</html>
